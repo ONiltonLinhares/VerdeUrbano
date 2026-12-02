@@ -32,7 +32,7 @@ abstract final class DadosExemplo {
           tipo: tipo,
           endereco: endereco,
           bairro: bairro,
-          cidade: 'São Paulo',
+          cidade: 'Aracaju',
           localizacao: GeoPoint(lat, lng),
           fotos: const [],
           horario: horario,

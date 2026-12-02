@@ -171,16 +171,20 @@ class AreaVerde {
   }
 }
 
-/// Minúsculas e sem acento: "Praça" e "praca" passam a ser iguais na busca.
+/// Minúsculas, sem acento e sem apóstrofo: "Praça" e "praca" passam a ser
+/// iguais na busca, e "Porto D'Antas" é achado por "porto dantas".
 String normalizarTexto(String s) {
   const de = 'áàâãäéèêëíìîïóòôõöúùûüç';
   const para = 'aaaaaeeeeiiiiooooouuuuc';
+  const apostrofos = "'’‘`´";
   final buffer = StringBuffer();
-  for (final c in s.toLowerCase().trim().split('')) {
+  for (final c in s.toLowerCase().split('')) {
+    if (apostrofos.contains(c)) continue;
     final i = de.indexOf(c);
     buffer.write(i >= 0 ? para[i] : c);
   }
-  return buffer.toString();
+  // Espaços repetidos viram um só, para "porto  dantas" também achar.
+  return buffer.toString().trim().replaceAll(RegExp(r'\s+'), ' ');
 }
 
 /// Embutido em `areas_verdes/{id}.horario`.

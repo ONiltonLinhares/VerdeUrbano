@@ -97,6 +97,19 @@ void main() {
       expect(area.correspondeBusca('Aracaju'), isFalse);
       expect(area.correspondeBusca('  '), isTrue);
     });
+
+    test('busca ignora apóstrofo e espaço repetido (RF13)', () {
+      final area = AreaVerde.fromMap('x', {
+        'nome': 'Parque da Cidade',
+        'bairro': "Porto D'Antas",
+        'cidade': 'Aracaju',
+      });
+
+      expect(area.correspondeBusca('porto dantas'), isTrue);
+      expect(area.correspondeBusca("porto d'antas"), isTrue);
+      expect(area.correspondeBusca('porto  dantas'), isTrue);
+      expect(area.correspondeBusca('porto d antas'), isFalse);
+    });
   });
 
   group('Horario (minutos desde a meia-noite)', () {
