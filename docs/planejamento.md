@@ -108,13 +108,16 @@ flowchart TD
 
 ### Frentes de trabalho
 
-> Preencher com quem **realmente** fez cada parte e manter igual ao README.
+> Levantado pelo histórico do Git e pelos PRs em 01/12. Manter igual ao README; quem contribuiu
+> com algo que não aparece aqui, acrescente.
 
 | Frente | Arquivos principais | Responsável |
 |---|---|---|
-| Modelagem, regras e testes de regras | `models/`, `firestore.rules`, `firestore-tests/`, `docs/modelagem-dados.md` | |
-| Autenticação e perfil | `estado/sessao.dart`, `telas/login_tela.dart`, `cadastro_tela.dart`, `perfil_tela.dart` | |
-| Telas do protótipo (Início, Mapa, Local, Rota, Filtros) | `telas/inicio_tela.dart`, `mapa_tela.dart`, `local_tela.dart`, `rota_tela.dart`, `filtros_folha.dart`, `widgets/` | |
-| CRUDs de comunidade (avaliações, fotos, eventos, sinalizações) | `data/*_repositorio.dart`, `telas/avaliacao_tela.dart`, `foto_tela.dart`, `evento_tela.dart` | |
-| Salvos, offline e diário | `data/offline_repositorio.dart`, `data/diario_repositorio.dart`, `telas/salvos_tela.dart`, `diario_tela.dart` | |
-| Administração e documentação | `telas/admin_tela.dart`, `area_form_tela.dart`, `docs/`, README, CHANGELOG | |
+| Modelagem, regras e testes de regras | `models/`, `firestore.rules`, `firestore-tests/`, `docs/modelagem-dados.md` | Douglas Cruz de Araújo |
+| Autenticação e perfil | `estado/sessao.dart`, `telas/login_tela.dart`, `cadastro_tela.dart`, `perfil_tela.dart` | João Lucas Rezende (telas) · Richard Souza (integração da sessão) |
+| Telas do protótipo (Início, Mapa, Local, Rota, Filtros) | `telas/inicio_tela.dart`, `mapa_tela.dart`, `local_tela.dart`, `rota_tela.dart`, `filtros_folha.dart`, `widgets/` | João Lucas Rezende |
+| CRUDs de comunidade (avaliações, fotos, eventos, sinalizações) | `data/*_repositorio.dart`, `telas/avaliacao_tela.dart`, `foto_tela.dart`, `evento_tela.dart` | João Lucas Rezende |
+| Salvos, offline e diário | `data/offline_repositorio.dart`, `data/diario_repositorio.dart`, `telas/salvos_tela.dart`, `diario_tela.dart` | João Lucas Rezende (telas) · Richard Souza (repositórios e testes) |
+| Administração e documentação | `telas/admin_tela.dart`, `area_form_tela.dart`, `docs/`, README, CHANGELOG | João Lucas Rezende |
+| Emulador do Firebase e dados de exemplo de Aracaju | `main.dart`, `firebase.emulador.json`, `data/dados_exemplo.dart` | Richard Souza |
+| QA ponta a ponta e correções da estabilização (S4) | `docs/qa-estabilizacao.md`, `telas/mapa_tela.dart`, `area_form_tela.dart`, `models/area_verde.dart` | Douglas Cruz de Araújo |

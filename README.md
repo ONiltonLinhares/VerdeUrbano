@@ -45,6 +45,28 @@ Responsável pela realização do **benchmark**, analisando soluções e aplica�
 ### Richard Souza
 Responsável, em conjunto com Téssio Lima, pela criação e definição das **personas do projeto**, requisitos não funcionais.
 
+## 📋 Responsabilidades — Unidade II
+
+Levantadas pelo histórico do Git e pelos PRs. Cada integrante complementa a própria parte.
+
+### Douglas Cruz de Araújo
+Projeto Flutter inicial, **modelagem de dados** (diagrama de classes, coleções do Firestore e
+mapeamento Dart ↔ Firestore), classes de domínio em `models/`, **regras de segurança** do Firestore
+(`firestore.rules`) e os testes das regras no emulador (`firestore-tests/`). Na estabilização,
+fez o QA ponta a ponta no emulador e corrigiu os bugs encontrados (mapa, busca, dados de exemplo
+e validação de formulário). PR #1.
+
+### João Lucas Rezende
+Configuração do Firebase do grupo, camada de dados (repositórios do Firestore e do SQLite), estado
+global e componentes compartilhados, **telas do protótipo** com login real e os CRUDs, testes de
+formatos, filtros e telas, e a documentação técnica (casos de uso, fluxo de navegação,
+planejamento, uso de IA e roadmap). PR #2.
+
+### Richard Souza
+Integração das chamadas da sessão, do diário e das cópias offline com testes dos repositórios,
+**emulador do Firebase** para desenvolvimento, dados de exemplo com locais de Aracaju e ajustes de
+estilo. PRs #3 e #4.
+
 ---
 
 # 📱 Unidade II — Aplicativo

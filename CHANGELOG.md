@@ -115,3 +115,39 @@
 - Sessão lê o usuário direto do Firebase Auth: logo após o login, favoritar ou avaliar não falha mais por o stream ainda não ter avisado
 - Foto com base64 corrompido não derruba mais a página do local
 
+
+## [25/11/2026] — Integração e emulador
+
+### Adicionado
+- Emulador do Firebase para desenvolvimento: `flutter run --dart-define=EMULADOR=true` usa Auth e Firestore locais (`firebase.emulador.json`)
+- Testes dos repositórios de sessão, diário e cópias offline (`test/repositorios_test.dart`)
+
+### Alterado
+- Chamadas da sessão, do diário e das cópias offline integradas aos repositórios
+
+
+## [26/11/2026] — Dados de Aracaju
+
+### Alterado
+- Dados de exemplo trocados para locais de Aracaju (Sementeira, Parque dos Cajueiros, Parque da Cidade, Parque Ecológico Poxim e Praça Fausto Cardoso)
+- Pequenas correções de estilo
+
+
+## [01/12/2026] — Estabilização (Sprint 4)
+
+QA ponta a ponta no emulador do Firebase, pelo navegador: cadastro, admin, dados de exemplo,
+busca, filtros, mapa, página do local, rota, avaliações, fotos, eventos, favoritos, sinalização,
+sugestão de local, login com senha errada, visitante e exclusão de conta. Roteiro e resultado em
+[`docs/qa-estabilizacao.md`](docs/qa-estabilizacao.md).
+
+### Adicionado
+- Plataforma web (`app/web/`), para rodar com `flutter run -d chrome` (item B1 do roadmap)
+- Teste de busca com apóstrofo e espaço repetido (`test/models_test.dart`)
+
+### Corrigido
+- O mapa abria centralizado em São Paulo, longe de todos os locais: a aba é criada antes de chegarem a localização e os locais, e o centro inicial ficava preso no padrão. Agora o padrão é Aracaju e o mapa se centraliza quando os dados chegam
+- Os locais de exemplo eram gravados com a cidade "São Paulo"; agora "Aracaju"
+- A busca não achava "Porto D'Antas" digitando "porto dantas": a normalização passou a ignorar apóstrofos e espaços repetidos
+- O formulário de área/sugestão deixava enviar com campos do topo vazios (a Cidade, por exemplo) quando a tela estava rolada até o fim: o `ListView` descartava esses campos e o `Form` deixava de validá-los
+- Concordância das mensagens de validação ("Preencha o campo Cidade." em vez de "Cidade é obrigatório.")
+

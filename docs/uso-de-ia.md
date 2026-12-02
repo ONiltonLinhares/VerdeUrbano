@@ -11,6 +11,7 @@ ferramenta de apoio**. Todo código gerado foi revisado e precisa ser explicado 
 | Ferramenta | Para quê | Quem usou |
 |---|---|---|
 | Claude (Anthropic) | Telas do protótipo, autenticação, repositórios Firebase/SQLite, CRUDs e documentos de `/docs` (casos de uso, fluxo, planejamento) sobre os modelos e regras já feitos pelo grupo | João Lucas Resende |
+| Claude Code (Anthropic) | Modelagem de dados, classes de domínio, `firestore.rules` e testes das regras; na estabilização, QA ponta a ponta no navegador (Playwright + emulador do Firebase) e correção dos bugs encontrados | Douglas Cruz de Araújo |
 | _(adicionar)_ | | |
 
 ## 2. Prompts mais eficientes
@@ -39,6 +40,11 @@ antes de commitar.
 | 7 | Pedido de localização antes de a tela existir. | Revisão | A permissão é pedida depois do primeiro quadro, na `ShellTela`. |
 | 8 | A sessão guardava o usuário só quando o stream do Firebase Auth avisava; logo depois do login, ações como favoritar ainda viam "deslogado" e o app quebrava no `uid!`. | Revisão do fluxo de login dentro de uma ação | `Sessao` lê `FirebaseAuth.instance.currentUser`, que já está preenchido quando o login termina. |
 | 9 | `Foto.bytes` decodifica o base64 sem tratamento: um documento corrompido derrubaria a página do local. | Revisão do código | `bytesDaFoto()` devolve `null` e a tela mostra um ícone no lugar. |
+| 10 | A classe `Favorito` copiava nome, tipo e foto da área para dentro do favorito. Se a área mudasse, o favorito mostraria dado antigo. *(Douglas)* | Revisão da modelagem (princípio da fonte única da verdade) | O favorito guarda só `areaId` e a data; a aba Salvos cruza o id com as áreas já carregadas. |
+| 11 | Horário guardado como texto ("06:00") e somas de notas como `double`. *(Douglas)* | Revisão da modelagem | Horário em minutos desde a meia-noite (`int`, 06:00 = 360) e somas em `int`, porque as notas são inteiras e a conta fica exata. |
+| 12 | Formulário de área dentro de `Form` + `ListView`: com a tela rolada até o fim, os campos do topo saíam da árvore e o `validate()` não os via. Uma sugestão foi gravada com a Cidade vazia. *(Douglas)* | QA no emulador: o documento chegou ao Firestore sem cidade | `SingleChildScrollView` + `Column`, que mantém todos os campos montados. |
+| 13 | Centro padrão do mapa em São Paulo, e a aba é criada pelo `IndexedStack` antes de chegarem localização e locais, então o mapa ficava preso longe dos pinos. *(Douglas)* | QA no emulador: mapa sem nenhum pino visível | Centro padrão em Aracaju e recentralização única quando os dados chegam. |
+| 14 | `dart format` reformatou arquivos inteiros que não seguiam o formatador. O diff passaria de 50 para quase 600 linhas e tiraria a autoria de linhas de outros integrantes. *(Douglas)* | `git diff --stat` antes do commit | Formatação desfeita; só as linhas alteradas entraram no commit. |
 | _(adicionar — ex.: erros ao rodar `flutter run`)_ | | | |
 
 ## 4. Bibliotecas e justificativa
