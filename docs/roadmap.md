@@ -1,6 +1,6 @@
 # Roadmap — VerdeUrbano até a entrega final
 
-Atualizado em **19/11/2026**. Complementa o [`planejamento.md`](planejamento.md) (escopo, EAP,
+Atualizado em **01/12/2026**. Complementa o [`planejamento.md`](planejamento.md) (escopo, EAP,
 sprints) com **o que falta, em que ordem e como saber que está pronto**.
 Regras de código e de Git: [`../CLAUDE.md`](../CLAUDE.md).
 
@@ -23,7 +23,8 @@ Regras de código e de Git: [`../CLAUDE.md`](../CLAUDE.md).
 | Casos de uso, fluxo de navegação, planejamento, uso de IA | ✅ na mesma branch |
 | Projeto Firebase do grupo configurado | 🟡 `verdeurbano-9a251` criado e ligado ao app; falta popular o banco (ver abaixo) |
 | Regras do **aditivo** do estudo de caso | ⬜ grupo ainda não recebeu / não enviou |
-| Responsabilidades no README, CHANGELOG da Unidade II | ⬜ |
+| Responsabilidades no README, CHANGELOG da Unidade II | ✅ 01/12 (levantadas pelo Git; cada integrante complementa a sua parte) |
+| QA ponta a ponta no emulador (web) | ✅ 01/12, 5 bugs corrigidos: ver [`qa-estabilizacao.md`](qa-estabilizacao.md). Diário, offline e câmera ainda precisam do celular |
 
 ---
 
@@ -67,26 +68,26 @@ Cada frente testa **no emulador** o roteiro abaixo, corrige o que quebrar e marc
 Responsáveis: preencher conforme a tabela de frentes do `planejamento.md`.
 
 ### Autenticação e perfil (CRUD 1 · a.ii, e.i)
-- [ ] R1.1 Cadastro cria o documento `usuarios/{uid}` com `papel = usuario`
+- [x] R1.1 Cadastro cria o documento `usuarios/{uid}` com `papel = usuario`
 - [ ] R1.2 Login com senha errada mostra mensagem em português; sem internet também
 - [ ] R1.3 Recuperar senha envia o e-mail
 - [ ] R1.4 Editar nome e preferências; excluir conta anonimiza avaliações (conferir no console)
 - [ ] R1.5 "Explorar sem conta" deixa usar mapa, local, rota e diário
 
 ### Descoberta (RF01–RF05, RF13 · e.ii, e.iii)
-- [ ] R1.6 Início mostra distância, nota, horário e selo Acessível; ordena pelo mais perto
-- [ ] R1.7 Busca ignora acentos ("praca" acha "Praça")
-- [ ] R1.8 Filtros combinados (atividade + estrutura + acessibilidade + distância) e contador "Mostrar N locais"
-- [ ] R1.9 Mapa: pinos, card do local, botão Minha localização
-- [ ] R1.10 **3 toques:** abrir → card → Rota → app de mapas abre com o trajeto (RNF01)
+- [x] R1.6 Início mostra distância, nota, horário e selo Acessível; ordena pelo mais perto
+- [x] R1.7 Busca ignora acentos ("praca" acha "Praça")
+- [x] R1.8 Filtros combinados (atividade + estrutura + acessibilidade + distância) e contador "Mostrar N locais"
+- [x] R1.9 Mapa: pinos, card do local, botão Minha localização
+- [x] R1.10 **3 toques:** abrir → card → Rota → app de mapas abre com o trajeto (RNF01)
 
 ### Página do local e comunidade (CRUDs 3, 4, 5, 6 · a.iv)
 - [ ] R1.11 Avaliar, editar e excluir: a média e o total do local mudam na hora
-- [ ] R1.12 Avaliar 2 vezes o mesmo local edita a anterior (não duplica)
+- [x] R1.12 Avaliar 2 vezes o mesmo local edita a anterior (não duplica)
 - [ ] R1.13 Enviar foto pela câmera e pela galeria; foto grande é recusada com mensagem
 - [ ] R1.14 Criar, editar, cancelar e excluir evento; evento no passado é recusado
 - [ ] R1.15 Favoritar e desfavoritar; aparece em Salvos → Favoritos
-- [ ] R1.16 Sinalizar informação; admin vê e marca como resolvida
+- [x] R1.16 Sinalizar informação; admin vê e marca como resolvida
 - [ ] R1.17 Sugerir local (usuário comum) → aparece como pendente → admin publica
 
 ### Offline e falhas de conexão (RF11, RF12, RNF04–RNF06 · a.iv)

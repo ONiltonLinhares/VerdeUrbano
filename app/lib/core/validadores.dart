@@ -4,7 +4,7 @@ abstract final class Validadores {
   static final _email = RegExp(r'^[\w.+\-]+@[\w\-]+\.[\w.\-]+$');
 
   static String? obrigatorio(String? v, {String campo = 'Campo'}) =>
-      (v == null || v.trim().isEmpty) ? '$campo é obrigatório.' : null;
+      (v == null || v.trim().isEmpty) ? 'Preencha o campo $campo.' : null;
 
   static String? email(String? v) {
     if (v == null || v.trim().isEmpty) return 'Informe seu e-mail.';
@@ -29,7 +29,7 @@ abstract final class Validadores {
   static String? texto(String? v, {int min = 0, required int max, String? campo}) {
     final t = v?.trim() ?? '';
     if (t.length < min) {
-      return min == 1 ? '${campo ?? 'Campo'} é obrigatório.' : 'Escreva pelo menos $min caracteres.';
+      return min == 1 ? 'Preencha o campo ${campo ?? 'Campo'}.' : 'Escreva pelo menos $min caracteres.';
     }
     if (t.length > max) return 'Máximo de $max caracteres.';
     return null;
@@ -37,7 +37,7 @@ abstract final class Validadores {
 
   static String? numero(String? v, {required double min, required double max, String campo = 'Valor'}) {
     final n = double.tryParse((v ?? '').trim().replaceAll(',', '.'));
-    if (n == null || n < min || n > max) return '$campo inválido.';
+    if (n == null || n < min || n > max) return 'Valor inválido em $campo.';
     return null;
   }
 
