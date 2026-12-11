@@ -9,7 +9,7 @@ Estruturação inicial do projeto **VerdeUrbano**.
 ## 👥 Integrantes
 
 - Douglas Cruz de Araújo
-- Téssio Lima
+- Téssio Lima De Oliveira Filho
 - João Lucas Resende
 - Nilton Linhares
 - Richard Souza
