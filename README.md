@@ -33,8 +33,8 @@ Durante a atividade, foram realizadas pesquisas e levantamentos para compreender
 ### Douglas Cruz de Araújo
 Responsável pela elaboração e organização deste **README**, reunindo as informações e atividades realizadas pelo grupo durante a atividade.
 
-### Téssio Lima
-Responsável pela criação e definição das **personas do projeto**, representando os principais perfis de usuários da aplicação, criação do CRUD.
+### Téssio Lima De Oliveira Filho
+Responsável pela criação e definição das **personas do projeto**, representando os principais perfis de usuários da aplicação, criação do CRUD. Participação da composição dos documentos e apresentação do Projeto.
 
 ### João Lucas Rezende
 Responsável pela realização das pesquisas relacionadas ao projeto , pelo levantamento de informações relevantes para a atividade, funcionalidades, requisitos funcionais, priorização, criação dos protótipos de baixa e alta fidelidade e justificativas.
