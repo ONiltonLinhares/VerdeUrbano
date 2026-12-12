@@ -199,7 +199,12 @@ class _AreaFormTelaState extends State<AreaFormTela> {
       ),
       body: Form(
         key: _form,
-        child: ListView(padding: const EdgeInsets.all(20), children: [
+        // SingleChildScrollView + Column, não ListView: o ListView descarta os
+        // campos que saem da tela, e o Form deixa de validá-los (a sugestão
+        // chegou a ser enviada com a Cidade vazia).
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (!_admin && !_editando)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
@@ -309,6 +314,7 @@ class _AreaFormTelaState extends State<AreaFormTela> {
                         : 'Enviar sugestão'),
           ),
         ]),
+        ),
       ),
     );
   }

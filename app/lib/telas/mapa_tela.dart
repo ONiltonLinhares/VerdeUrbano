@@ -22,9 +22,29 @@ class MapaTela extends StatefulWidget {
 }
 
 class _MapaTelaState extends State<MapaTela> {
-  static const _centroPadrao = LatLng(-23.5870, -46.6580);
+  /// Centro de Aracaju: usado só até chegar a posição do usuário ou os locais.
+  static const _centroPadrao = LatLng(-10.9472, -37.0731);
   final _mapa = MapController();
   AreaVerde? _selecionada;
+
+  /// O IndexedStack do Shell cria esta aba na abertura do app, antes de a
+  /// localização e os locais chegarem. Como `initialCenter` só vale no
+  /// primeiro build, o mapa é recentralizado uma vez quando eles chegam.
+  bool _centralizadoComDados = false;
+
+  void _centralizarQuandoTiverDados(LatLng centro, bool temDados) {
+    if (_centralizadoComDados || !temDados) return;
+    _centralizadoComDados = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        _mapa.move(centro, 13);
+      } catch (_) {
+        // Mapa ainda não desenhado: tenta de novo no próximo build.
+        _centralizadoComDados = false;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +62,7 @@ class _MapaTelaState extends State<MapaTela> {
                 ? LatLng(lista.first.localizacao.latitude,
                     lista.first.localizacao.longitude)
                 : _centroPadrao;
+        _centralizarQuandoTiverDados(centro, pos != null || lista.isNotEmpty);
 
         return Stack(children: [
           FlutterMap(
